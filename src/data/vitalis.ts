@@ -33,7 +33,7 @@ export const doctor = {
 
 export const cta = {
   principal: { texto: 'Pedir medicamentos', href: '/tienda' },
-  secundario: { texto: 'Agendar valoración', href: '/cita' },
+  secundario: { texto: 'Solicitar cita', href: '/cita' },
 };
 
 export const navegacion = [

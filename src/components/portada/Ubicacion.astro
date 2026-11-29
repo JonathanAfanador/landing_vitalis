@@ -24,12 +24,12 @@ const datos = [
       <h2 class="heading-2 mt-3">Te esperamos en Girardot</h2>
       <dl class="mt-8 flex flex-col gap-6">
         {datos.map((dato) => (
-          <div class="flex gap-4">
+          <div class="group flex gap-4">
             <dt class="grid size-12 shrink-0 place-items-center rounded-full bg-crema-50 text-dorado-700">
-              <Icono nombre={dato.icono} etiqueta={dato.titulo} />
+              <Icono nombre={dato.icono} etiqueta={dato.titulo} animado />
             </dt>
             <dd>
-              <p class="title-2">{dato.valor ?? dato.titulo}</p>
+              <p class="heading-6">{dato.valor ?? dato.titulo}</p>
               {dato.extra && <p class="body-6 text-tinta-600">{dato.extra}</p>}
               {!dato.valor && <Pending dato={dato.titulo.toLowerCase()} class="mt-1" />}
             </dd>

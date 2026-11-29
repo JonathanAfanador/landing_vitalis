@@ -1,14 +1,22 @@
 ---
-import { iconos, type NombreIcono } from '../../lib/iconos';
+import { animaciones, iconos, type NombreIcono } from '../../lib/iconos';
 
 interface Props {
   nombre: NombreIcono;
   class?: string;
   etiqueta?: string;
+  // Animación propia del ícono (ver `animaciones`): al aparecer en pantalla y al pasar el puntero por su tarjeta.
+  animado?: boolean;
 }
 
-const { nombre, class: className = 'size-6', etiqueta } = Astro.props;
-const svg = iconos[nombre].replace('<svg ', `<svg class="${className}" `);
+const { nombre, class: className = 'size-6', etiqueta, animado = false } = Astro.props;
+const animacion = animado ? animaciones[nombre] : undefined;
+const svg = animacion
+  ? iconos[nombre].replace(
+      '<svg ',
+      `<svg class="${className} icono-animado" style="--icono-animacion:${animacion.nombre};--icono-origen:${animacion.origen ?? 'center'}" `,
+    )
+  : iconos[nombre].replace('<svg ', `<svg class="${className}" `);
 const accesible = etiqueta
   ? svg.replace('<svg ', `<svg role="img" aria-label="${etiqueta}" `)
   : svg.replace('<svg ', '<svg aria-hidden="true" focusable="false" ');

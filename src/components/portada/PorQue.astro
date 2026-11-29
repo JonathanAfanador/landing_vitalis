@@ -12,9 +12,9 @@ import type { NombreIcono } from '../../lib/iconos';
     </div>
     <ul class="mt-12 grid gap-x-12 gap-y-10 md:grid-cols-2">
       {beneficios.map((beneficio) => (
-        <li class="flex gap-4" data-reveal>
+        <li class="group flex gap-4" data-reveal>
           <span class="grid size-12 shrink-0 place-items-center rounded-full bg-dorado-400/25 text-dorado-700">
-            <Icono nombre={beneficio.icono as NombreIcono} />
+            <Icono nombre={beneficio.icono as NombreIcono} animado />
           </span>
           <div>
             <h3 class="heading-6">{beneficio.titulo}</h3>

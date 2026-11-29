@@ -135,6 +135,228 @@
   color: inherit;
 }
 
+/* Íconos animados (<Icono animado />). Cada uno tiene un movimiento relacionado con lo que representa; corre
+   una vez al aparecer en pantalla (motion.ts añade .anima) y en bucle mientras el puntero está sobre su tarjeta
+   (.group). Todos empiezan y terminan en reposo. Solo transform. */
+.icono-animado {
+  transform-box: fill-box;
+  transform-origin: var(--icono-origen, center);
+}
+.icono-animado.anima {
+  animation: var(--icono-animacion) 1400ms var(--ease-base) var(--icono-retraso, 0ms) 1 both;
+}
+.group:hover .icono-animado.anima,
+.group:focus-visible .icono-animado.anima {
+  animation-delay: 0ms;
+  animation-iteration-count: infinite;
+}
+@keyframes icono-menear {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  20% {
+    transform: rotate(-16deg);
+  }
+  45% {
+    transform: rotate(12deg);
+  }
+  70% {
+    transform: rotate(-6deg);
+  }
+}
+@keyframes icono-latir {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  18% {
+    transform: scale(1.18);
+  }
+  32% {
+    transform: scale(0.96);
+  }
+  48% {
+    transform: scale(1.12);
+  }
+  70% {
+    transform: scale(1);
+  }
+}
+@keyframes icono-caminar {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0);
+  }
+  25% {
+    transform: translate(2px, -3px) rotate(4deg);
+  }
+  50% {
+    transform: translate(4px, 0) rotate(0);
+  }
+  75% {
+    transform: translate(2px, -3px) rotate(-4deg);
+  }
+}
+@keyframes icono-reptar {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0);
+  }
+  25% {
+    transform: translateX(-3px) rotate(-8deg);
+  }
+  50% {
+    transform: translateX(3px) rotate(8deg);
+  }
+  75% {
+    transform: translateX(-2px) rotate(-4deg);
+  }
+}
+@keyframes icono-girar {
+  0% {
+    transform: rotate(0);
+  }
+  70%,
+  100% {
+    transform: rotate(360deg);
+  }
+}
+@keyframes icono-subir {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  30% {
+    transform: scaleY(0.82);
+  }
+  60% {
+    transform: scaleY(1.1);
+  }
+  80% {
+    transform: scaleY(0.97);
+  }
+}
+@keyframes icono-gotear {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  30% {
+    transform: translateY(-5px) scale(1);
+  }
+  55% {
+    transform: translateY(2px) scale(1.1, 0.88);
+  }
+  75% {
+    transform: translateY(0) scale(0.96, 1.04);
+  }
+}
+@keyframes icono-ladear {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  30% {
+    transform: rotate(-12deg);
+  }
+  65% {
+    transform: rotate(9deg);
+  }
+}
+@keyframes icono-balancear {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  25% {
+    transform: rotate(14deg);
+  }
+  55% {
+    transform: rotate(-10deg);
+  }
+  80% {
+    transform: rotate(4deg);
+  }
+}
+@keyframes icono-recorrer {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  35% {
+    transform: translateX(4px);
+  }
+  70% {
+    transform: translateX(-3px);
+  }
+}
+@keyframes icono-hablar {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0) scale(1);
+  }
+  25% {
+    transform: translateY(-4px) rotate(-8deg) scale(1.06);
+  }
+  50% {
+    transform: translateY(0) rotate(4deg) scale(1);
+  }
+  70% {
+    transform: translateY(-2px) rotate(-3deg) scale(1.03);
+  }
+}
+@keyframes icono-marcar {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  20% {
+    transform: translateY(-8px) scale(1);
+  }
+  45% {
+    transform: translateY(0) scale(1.12, 0.86);
+  }
+  65% {
+    transform: translateY(-2px) scale(0.96, 1.04);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes icono-tictac {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  15% {
+    transform: rotate(10deg);
+  }
+  30% {
+    transform: rotate(-10deg);
+  }
+  45% {
+    transform: rotate(6deg);
+  }
+  60% {
+    transform: rotate(-4deg);
+  }
+}
+@keyframes icono-saltar {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  25% {
+    transform: translateY(-6px) scale(1.08) rotate(-6deg);
+  }
+  50% {
+    transform: translateY(0) scale(0.95, 1.04);
+  }
+  70% {
+    transform: translateY(-2px) scale(1.02) rotate(3deg);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -146,6 +368,9 @@
   .tagline-word {
     color: inherit;
     transition: none;
+  }
+  .icono-animado.anima {
+    animation: none;
   }
 }
 

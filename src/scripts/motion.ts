@@ -69,6 +69,26 @@ function initTagline() {
   }
 }
 
+// Íconos animados: cada uno corre su animación una vez al aparecer en pantalla; los que entran juntos van uno
+// tras otro. Al pasar el puntero por su tarjeta se repite (CSS, .group:hover).
+function initIconos() {
+  if (reduceMotion) return;
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries
+        .filter((entry) => entry.isIntersecting)
+        .forEach((entry, i) => {
+          const icono = entry.target as SVGElement;
+          icono.style.setProperty('--icono-retraso', `${i * 140}ms`);
+          icono.classList.add('anima');
+          observer.unobserve(icono);
+        });
+    },
+    { threshold: 0.6 },
+  );
+  document.querySelectorAll('.icono-animado').forEach((icono) => observer.observe(icono));
+}
+
 // Marca en el menú la sección que se está viendo.
 function initCurrentNav() {
   const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-nav]')];
@@ -90,6 +110,7 @@ function initCurrentNav() {
 
 initSmoothScroll();
 initReveals();
+initIconos();
 initTagline();
 initCurrentNav();
 const world = document.querySelector<HTMLElement>('[data-world]');

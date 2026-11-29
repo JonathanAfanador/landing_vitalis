@@ -77,3 +77,26 @@ export const iconos = {
 };
 
 export type NombreIcono = keyof typeof iconos;
+
+// Animación de cada ícono (relacionada con lo que representa) y desde dónde gira o crece. Se usan con
+// <Icono animado />: corren una vez al aparecer en pantalla y en bucle mientras el puntero está sobre su tarjeta.
+type Animacion = { nombre: string; origen?: 'center' | 'bottom' | 'top' };
+export const animaciones: Partial<Record<NombreIcono, Animacion>> = {
+  bone: { nombre: 'icono-menear' },
+  brain: { nombre: 'icono-latir' },
+  'person-simple-walk': { nombre: 'icono-caminar', origen: 'bottom' },
+  bug: { nombre: 'icono-reptar' },
+  pill: { nombre: 'icono-girar' },
+  'thermometer-simple': { nombre: 'icono-subir', origen: 'bottom' },
+  'first-aid': { nombre: 'icono-latir' },
+  drop: { nombre: 'icono-gotear', origen: 'bottom' },
+  dog: { nombre: 'icono-ladear', origen: 'bottom' },
+  cat: { nombre: 'icono-ladear', origen: 'bottom' },
+  stethoscope: { nombre: 'icono-balancear', origen: 'top' },
+  path: { nombre: 'icono-recorrer' },
+  'chat-circle-text': { nombre: 'icono-hablar', origen: 'bottom' },
+  'shield-check': { nombre: 'icono-latir' },
+  'map-pin': { nombre: 'icono-marcar', origen: 'bottom' },
+  clock: { nombre: 'icono-tictac' },
+  'calendar-check': { nombre: 'icono-saltar', origen: 'bottom' },
+};
