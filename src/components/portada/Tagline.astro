@@ -1,18 +1,20 @@
 ---
 // Promesa de Vitalis. Detrás, dos detalles cálidos y propios de la marca (decorativos):
 // - Círculos concéntricos en dorado que recuerdan el círculo del logo; se abren suavemente con el scroll.
-// - Un rastro de huellas que cruza la sección y aparece huella a huella mientras se encienden las palabras,
-//   como si la mascota caminara ("cada paso de tu mascota importa").
+// - Un rastro de huellas que cruza la sección y aparece huella a huella mientras se hace scroll, como si la
+//   mascota caminara ("cada paso de tu mascota importa"). Subiendo, se borran en orden inverso.
 import Icono from '../ui/Icono.astro';
 import { tagline } from '../../data/vitalis';
 
 const ANILLOS = 9;
 // Huellas de izquierda a derecha, alternando pie izquierdo y derecho, con una curva suave.
-const HUELLAS = Array.from({ length: 9 }, (_, i) => {
-  const x = 6 + i * 11;
-  const onda = Math.sin((i / 8) * Math.PI) * 5; // sube un poco hacia el centro y vuelve a bajar
+const PASOS = 13;
+const HUELLAS = Array.from({ length: PASOS }, (_, i) => {
+  const t = i / (PASOS - 1);
+  const x = 4 + t * 92;
+  const onda = Math.sin(t * Math.PI) * 5; // sube un poco hacia el centro y vuelve a bajar
   const pie = i % 2 === 0 ? -2.5 : 2.5;
-  const giro = 90 - Math.cos((i / 8) * Math.PI) * 12; // mira hacia donde camina
+  const giro = 90 - Math.cos(t * Math.PI) * 12; // mira hacia donde camina
   return { x, y: 86 - onda + pie, giro };
 });
 ---
@@ -49,6 +51,8 @@ const HUELLAS = Array.from({ length: 9 }, (_, i) => {
   </div>
 
   <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+    <!-- Marca la fila de las huellas: su paso por la pantalla decide cuántas se ven. -->
+    <span class="absolute inset-x-0 top-[86%]" data-rastro></span>
     {HUELLAS.map(({ x, y, giro }) => (
       <span
         class="tagline-huella absolute text-dorado-400"
