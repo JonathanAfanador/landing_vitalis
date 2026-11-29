@@ -35,6 +35,7 @@ import checkCircle from '@phosphor-icons/core/regular/check-circle.svg?raw';
 import prescription from '@phosphor-icons/core/regular/prescription.svg?raw';
 import paquete from '@phosphor-icons/core/regular/package.svg?raw';
 import userCircle from '@phosphor-icons/core/regular/user-circle.svg?raw';
+import huella from '@phosphor-icons/core/fill/paw-print-fill.svg?raw';
 
 export const iconos = {
   bone: bone,
@@ -72,6 +73,7 @@ export const iconos = {
   prescription: prescription,
   package: paquete,
   'user-circle': userCircle,
+  'paw-print-fill': huella,
 };
 
 export type NombreIcono = keyof typeof iconos;

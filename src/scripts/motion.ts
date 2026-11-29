@@ -32,11 +32,15 @@ function initReveals() {
   document.querySelectorAll('[data-reveal]').forEach((el) => observer.observe(el));
 }
 
-// Las palabras del tagline se encienden una a una, en orden de lectura, según avanza el scroll.
+// Las palabras del tagline se encienden una a una, en orden de lectura, según avanza el scroll; al mismo ritmo
+// aparecen las huellas del rastro. Los círculos dorados de fondo se abren suavemente mientras la sección cruza
+// la pantalla.
 function initTagline() {
   const tagline = document.querySelector<HTMLElement>('[data-tagline]');
+  const seccion = document.querySelector<HTMLElement>('[data-tagline-seccion]');
   if (!tagline || reduceMotion) return;
   const words = [...tagline.querySelectorAll('.tagline-word')];
+  const huellas = [...(seccion?.querySelectorAll('.tagline-huella') ?? [])];
   ScrollTrigger.create({
     trigger: tagline,
     start: 'top 80%',
@@ -44,8 +48,24 @@ function initTagline() {
     onUpdate: ({ progress }) => {
       const on = Math.round(progress * words.length);
       words.forEach((word, i) => word.classList.toggle('is-on', i < on));
+      const pasos = Math.round(progress * huellas.length);
+      huellas.forEach((huella, i) => huella.classList.toggle('is-on', i < pasos));
     },
   });
+
+  const anillos = seccion?.querySelector('[data-anillos]');
+  if (seccion && anillos) {
+    gsap.fromTo(
+      anillos,
+      { scale: 0.85, opacity: 0.6, transformOrigin: '50% 50%' },
+      {
+        scale: 1.08,
+        opacity: 1,
+        ease: 'none',
+        scrollTrigger: { trigger: seccion, start: 'top bottom', end: 'bottom top', scrub: true },
+      },
+    );
+  }
 }
 
 // Marca en el menú la sección que se está viendo.
