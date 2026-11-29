@@ -41,7 +41,7 @@ Se amplió el JPG 4×, se separó una máscara por color (azul marino y dorado) 
 
 ## Recorrido a pantalla completa
 
-La portada muestra el recorrido a pantalla completa con el texto encima (`src/components/portada/ScrollWorld.astro`). Como los clips son verticales, en el celular llenan la pantalla y en el computador se ven nítidos a la derecha, con el mismo lugar ampliado y desenfocado de fondo (capa `data-ambiente`), para no pixelarlos.
+La portada muestra el recorrido a pantalla completa (`src/components/portada/ScrollWorld.astro`). El texto de la parada actual queda fijo encima y cambia con un fundido; al final, la imagen se funde con el color de la sección siguiente. Como los clips son verticales, en el celular llenan la pantalla y en el computador se ven nítidos a la derecha, con el mismo vídeo ampliado y apenas desenfocado de fondo (un lienzo, `data-lienzo`, que copia cada fotograma), para no pixelarlos.
 
 ### Grabar clips horizontales (pendiente)
 

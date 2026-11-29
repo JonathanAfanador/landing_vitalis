@@ -48,7 +48,8 @@
   }
 }
 
-/* Estilos de texto con nombre (landing-page-design B1). Cormorant solo desde 30 px; por debajo, Manrope. */
+/* Estilos de texto con nombre (landing-page-design B1). Dos letras en todo el sitio (decisión del usuario):
+   Cormorant Garamond para todos los títulos (heading-* y title-1) y Manrope para el texto, botones y etiquetas. */
 @utility heading-1 {
   @apply font-serif text-4xl font-semibold md:text-5xl lg:text-6xl;
 }
@@ -62,13 +63,13 @@
   @apply font-serif text-3xl font-semibold;
 }
 @utility heading-5 {
-  @apply text-2xl font-semibold;
+  @apply font-serif text-2xl font-semibold;
 }
 @utility heading-6 {
-  @apply text-xl font-semibold;
+  @apply font-serif text-xl font-semibold;
 }
 @utility title-1 {
-  @apply text-xl font-medium;
+  @apply font-serif text-xl font-semibold;
 }
 @utility title-2 {
   @apply text-lg font-medium;
