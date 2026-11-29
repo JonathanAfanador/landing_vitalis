@@ -10,6 +10,8 @@ const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
 export function initWorld(world: HTMLElement, reduceMotion: boolean) {
   const stops = [...world.querySelectorAll<HTMLElement>('[data-stop]')];
   const posters = [...world.querySelectorAll<HTMLElement>('[data-poster]')];
+  const ambientes = [...world.querySelectorAll<HTMLElement>('[data-ambiente]')];
+  const puntos = [...world.querySelectorAll<HTMLElement>('[data-punto]')];
   const clips = [...world.querySelectorAll<HTMLVideoElement>('[data-clip]')];
   if (!stops.length) return;
 
@@ -19,8 +21,19 @@ export function initWorld(world: HTMLElement, reduceMotion: boolean) {
   const cortes = stops.map((stop) => ScrollTrigger.create({ trigger: stop, start: 'top center' }));
   const ready = clips.map(() => false);
   let active = 0;
+  let marcada = -1;
   let shown = -1;
   let time = 0;
+
+  // Fondo desenfocado del computador y punto de la parada actual: cambian con la parada, no con el clip.
+  const marcar = (index: number) => {
+    if (index === marcada) return;
+    marcada = index;
+    ambientes.forEach((ambiente, i) => ambiente.classList.toggle('opacity-0', i !== index));
+    puntos.forEach((punto, i) =>
+      i === index ? punto.setAttribute('aria-current', 'step') : punto.removeAttribute('aria-current'),
+    );
+  };
 
   const show = (index: number, video: boolean) => {
     const key = video ? index : -1 - index;
@@ -50,6 +63,7 @@ export function initWorld(world: HTMLElement, reduceMotion: boolean) {
       0,
       cortes.findLastIndex((corte) => y >= corte.start),
     );
+    marcar(active);
     const tramo = tramos[active];
     if (!tramo) return;
     const progress = clamp01((y - tramo.start) / (tramo.end - tramo.start || 1));

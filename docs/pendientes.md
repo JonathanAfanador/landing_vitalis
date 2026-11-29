@@ -13,6 +13,7 @@ Lo que se decidió dejar para después. Se repasa al cerrar cada entrega.
 | Limpiar datos de prueba antes de publicar | Pruebas en la base de Neon | Borrar medicamentos `[DEMO]`, pedidos, citas y usuarios de prueba (se dará un script) |
 | Pasarela de pagos en línea (Wompi, Mercado Pago, ePayco) | Fase 4, hoy se paga por transferencia | Registro del negocio en la pasarela e integración con avisos de pago |
 | Cambiar el WhatsApp provisional por el de la clínica | Fase 4C, se usa un número personal para probar | Poner el número real en `contacto.whatsapp` de `src/data/vitalis.ts` antes de publicar |
+| Grabar el recorrido en horizontal | Ajuste de la portada (recorrido a pantalla completa) | Grabar las tomas como dice `recursos/README.md`; luego cambiar los clips y quitar el fondo desenfocado del computador |
 | Devoluciones de pedidos ya pagados | Fase 4 | Definir el proceso; hoy un pedido pagado no se cancela desde el panel |
 
 ## Datos del negocio que faltan

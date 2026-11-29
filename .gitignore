@@ -20,3 +20,6 @@ playwright-report/
 .DS_Store
 Thumbs.db
 *.log
+
+# Videos de referencia de diseño: se miran en local, no se publican ni se suben al repo.
+public/video/ejemplo*

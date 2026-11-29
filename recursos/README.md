@@ -38,3 +38,18 @@ Medidos sobre el logo original: azul marino `#071834` y dorado `#CCA76C`.
 ## Logo vectorizado
 
 Se amplió el JPG 4×, se separó una máscara por color (azul marino y dorado) y cada una se trazó con potrace (`-u 1 --turdsize 25 --opttolerance 0.4`). El isotipo sale de trazar solo la parte superior. `logo.svg` pesa 22 KB comprimido e `isotipo.svg` 15 KB; se sirven como archivos aparte (con caché), no en línea.
+
+## Recorrido a pantalla completa
+
+La portada muestra el recorrido a pantalla completa con el texto encima (`src/components/portada/ScrollWorld.astro`). Como los clips son verticales, en el celular llenan la pantalla y en el computador se ven nítidos a la derecha, con el mismo lugar ampliado y desenfocado de fondo (capa `data-ambiente`), para no pixelarlos.
+
+### Grabar clips horizontales (pendiente)
+
+Con clips horizontales el recorrido queda a pantalla completa también en el computador, como el video de referencia. Para grabarlos:
+
+- **Celular de lado (horizontal)**, en 1080p o 4K, a 24 o 30 fps, con la estabilización activada. Mejor con un estabilizador (gimbal).
+- **Caminar muy despacio y sin cortes** dentro de cada toma, con la cámara a la altura del pecho. Nada de zoom ni giros rápidos: el scroll convierte cada segundo en un tramo de la página.
+- **Una toma por parada**, de 10 a 25 segundos: la entrada con el letrero, la recepción, las estanterías, el consultorio de ortopedia y, si se puede, la zona de rehabilitación.
+- **Luz pareja** (todas las luces encendidas) y **sin personas reconocibles ni datos de pacientes** en pantalla.
+
+Cuando estén, se codifican igual que los actuales pero a 1920×1080 (`scale=1920:1080`) y se reemplazan los archivos de `public/video/` y sus pósters. Además hay que quitar la capa desenfocada y el ancho 9:16 del video en el componente: es un cambio pequeño.
