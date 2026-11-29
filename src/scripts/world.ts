@@ -8,7 +8,9 @@ const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
 // El clip de una parada avanza mientras su tramo cruza la pantalla; al pasar el siguiente por el centro se
 // cambia de clip y de texto. Debajo de cada clip está su póster. En el computador, un lienzo copia cada
 // fotograma como fondo desenfocado. Al final del último tramo la imagen se funde con la sección siguiente.
-const INICIO_SALIDA = 0.75;
+// La salida ocurre mientras el recorrido sube y entra la sección siguiente: llega al color de esa sección
+// cuando el recorrido ha subido media pantalla. Así nunca queda una pantalla vacía.
+const FIN_SALIDA = 0.5;
 const ANCHO_LIENZO = 480; // basta poca resolución: el lienzo se ve desenfocado
 export function initWorld(world: HTMLElement, reduceMotion: boolean) {
   const stops = [...world.querySelectorAll<HTMLElement>('[data-stop]')];
@@ -36,12 +38,24 @@ export function initWorld(world: HTMLElement, reduceMotion: boolean) {
   // Texto, fondo desenfocado y punto de la parada actual: cambian con la parada, no con el clip.
   const marcar = (index: number) => {
     if (index === marcada) return;
+    // Bajando, el texto que sale sube y el que entra viene de abajo; subiendo, al revés.
+    const sentido = index > marcada ? 1 : -1;
+    const anterior = paneles[marcada];
+    const nuevo = paneles[index];
     marcada = index;
-    paneles.forEach((panel, i) => {
-      panel.classList.toggle('opacity-0', i !== index);
-      if (!reduceMotion) panel.classList.toggle('translate-y-6', i !== index);
-      panel.inert = i !== index;
-    });
+    if (anterior) {
+      anterior.style.setProperty('--y', `${-12 * sentido}px`);
+      anterior.classList.remove('activo');
+      anterior.inert = true;
+    }
+    if (nuevo) {
+      nuevo.classList.add('sin-transicion');
+      nuevo.style.setProperty('--y', `${16 * sentido}px`);
+      void nuevo.offsetWidth; // aplica el punto de partida antes de animar
+      nuevo.classList.remove('sin-transicion');
+      nuevo.classList.add('activo');
+      nuevo.inert = false;
+    }
     ambientes.forEach((ambiente, i) => ambiente.classList.toggle('opacity-0', i !== index));
     puntos.forEach((punto, i) =>
       i === index ? punto.setAttribute('aria-current', 'step') : punto.removeAttribute('aria-current'),
@@ -112,10 +126,6 @@ export function initWorld(world: HTMLElement, reduceMotion: boolean) {
     const tramo = tramos[active];
     if (!tramo) return;
     const progress = clamp01((y - tramo.start) / (tramo.end - tramo.start || 1));
-    // Salida: en el último cuarto del último tramo, la imagen se funde con el color de la sección siguiente.
-    const ultima = active === stops.length - 1;
-    const salida = ultima ? clamp01((progress - INICIO_SALIDA) / (1 - INICIO_SALIDA)) : 0;
-    stage?.style.setProperty('--salida', salida.toFixed(3));
     const clip = clips[active];
     // Ni el primer instante exacto (pedir el segundo 0 deja a algunos navegadores buscando para siempre) ni el
     // último (puede no tener fotograma).
@@ -130,6 +140,18 @@ export function initWorld(world: HTMLElement, reduceMotion: boolean) {
     end: 'bottom bottom',
     onUpdate: render,
     onRefresh: render,
+  });
+
+  // Salida: desde que el recorrido empieza a subir hasta que ha subido media pantalla, la imagen se funde con el
+  // color de la sección siguiente (que ya va entrando por abajo).
+  const salir = (progreso: number) =>
+    stage?.style.setProperty('--salida', clamp01(progreso / FIN_SALIDA).toFixed(3));
+  ScrollTrigger.create({
+    trigger: world,
+    start: 'bottom bottom',
+    end: 'bottom top',
+    onUpdate: ({ progress }) => salir(progress),
+    onRefresh: ({ progress }) => salir(progress),
   });
   render();
 

@@ -94,8 +94,8 @@ const sombra = '[text-shadow:0_1px_16px_rgb(19_18_9/0.55)]';
       {recorrido.map((parada, i) => (
         <div
           class:list={[
-            'pointer-events-none absolute inset-0 flex flex-col justify-end px-4 pb-24 transition duration-500 ease-base sm:px-6 lg:justify-center lg:px-16 lg:pb-0 xl:px-24',
-            i === 0 ? '' : 'translate-y-6 opacity-0',
+            'panel-recorrido pointer-events-none absolute inset-0 flex flex-col justify-end px-4 pb-24 sm:px-6 lg:justify-center lg:px-16 lg:pb-0 xl:px-24',
+            i === 0 && 'activo',
           ]}
           inert={i !== 0}
           data-panel
@@ -183,3 +183,54 @@ const sombra = '[text-shadow:0_1px_16px_rgb(19_18_9/0.55)]';
     ))}
   </div>
 </section>
+
+<style>
+  /* Cambio de texto entre paradas: el anterior se va rápido y el nuevo entra un instante después, por partes
+     (contador, etiqueta, título, párrafo, botón), cada una un poco después de la anterior. El panel también se
+     funde para que la tarjeta del celular no quede vacía. --y lo fija el script según la dirección del scroll. */
+  .panel-recorrido {
+    opacity: 0;
+    transition: opacity 250ms var(--ease-base);
+  }
+  .panel-recorrido.activo {
+    opacity: 1;
+    transition-duration: 400ms;
+  }
+  .panel-recorrido > div > * {
+    opacity: 0;
+    transform: translateY(var(--y, 16px));
+    transition:
+      opacity 250ms var(--ease-base),
+      transform 250ms var(--ease-base);
+  }
+  .panel-recorrido.activo > div > * {
+    opacity: 1;
+    transform: none;
+    transition-duration: 700ms;
+  }
+  .panel-recorrido.activo > div > :nth-child(1) {
+    transition-delay: 120ms;
+  }
+  .panel-recorrido.activo > div > :nth-child(2) {
+    transition-delay: 180ms;
+  }
+  .panel-recorrido.activo > div > :nth-child(3) {
+    transition-delay: 240ms;
+  }
+  .panel-recorrido.activo > div > :nth-child(4) {
+    transition-delay: 300ms;
+  }
+  .panel-recorrido.activo > div > :nth-child(n + 5) {
+    transition-delay: 360ms;
+  }
+  /* Para colocar el panel que va a entrar en su punto de partida sin que se vea moverse. */
+  .panel-recorrido.sin-transicion,
+  .panel-recorrido.sin-transicion > div > * {
+    transition: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .panel-recorrido > div > * {
+      transform: none;
+    }
+  }
+</style>
