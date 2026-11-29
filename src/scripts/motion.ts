@@ -32,37 +32,28 @@ function initReveals() {
   document.querySelectorAll('[data-reveal]').forEach((el) => observer.observe(el));
 }
 
-// Las palabras del tagline se encienden una a una, en orden de lectura, según avanza el scroll. Las huellas del
-// rastro aparecen una a una mientras su fila cruza la pantalla (desde que entra por abajo hasta el tercio
-// superior). Los círculos dorados de fondo se abren suavemente mientras la sección cruza la pantalla.
+// La frase queda fija mientras se recorre su sección. En la primera mitad de ese tramo se encienden las palabras,
+// una a una y en orden de lectura; desde poco antes de terminar, aparecen las huellas del rastro una a una. Los
+// círculos dorados de fondo se abren suavemente durante todo el paso de la sección.
 function initTagline() {
   const tagline = document.querySelector<HTMLElement>('[data-tagline]');
   const seccion = document.querySelector<HTMLElement>('[data-tagline-seccion]');
   if (!tagline || reduceMotion) return;
   const words = [...tagline.querySelectorAll('.tagline-word')];
   const huellas = [...(seccion?.querySelectorAll('.tagline-huella') ?? [])];
+  const tramo = (progreso: number, desde: number, hasta: number) =>
+    Math.min(1, Math.max(0, (progreso - desde) / (hasta - desde)));
   ScrollTrigger.create({
-    trigger: tagline,
-    start: 'top 80%',
-    end: 'bottom 45%',
+    trigger: seccion ?? tagline,
+    start: 'top 40%',
+    end: 'bottom bottom',
     onUpdate: ({ progress }) => {
-      const on = Math.round(progress * words.length);
+      const on = Math.round(tramo(progress, 0, 0.55) * words.length);
       words.forEach((word, i) => word.classList.toggle('is-on', i < on));
+      const pasos = Math.round(tramo(progress, 0.35, 0.95) * huellas.length);
+      huellas.forEach((huella, i) => huella.classList.toggle('is-on', i < pasos));
     },
   });
-
-  const rastro = seccion?.querySelector('[data-rastro]');
-  if (rastro && huellas.length) {
-    ScrollTrigger.create({
-      trigger: rastro,
-      start: 'top 95%',
-      end: 'top 35%',
-      onUpdate: ({ progress }) => {
-        const pasos = Math.round(progress * huellas.length);
-        huellas.forEach((huella, i) => huella.classList.toggle('is-on', i < pasos));
-      },
-    });
-  }
 
   const anillos = seccion?.querySelector('[data-anillos]');
   if (seccion && anillos) {

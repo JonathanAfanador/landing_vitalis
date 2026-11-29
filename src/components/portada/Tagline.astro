@@ -1,7 +1,7 @@
 ---
 // Promesa de Vitalis. Detrás, dos detalles cálidos y propios de la marca (decorativos):
 // - Círculos concéntricos en dorado que recuerdan el círculo del logo; se abren suavemente con el scroll.
-// - Un rastro de huellas que cruza la sección y aparece huella a huella mientras se hace scroll, como si la
+// - Un rastro de huellas que cruza la pantalla y aparece huella a huella mientras se hace scroll, como si la
 //   mascota caminara ("cada paso de tu mascota importa"). Subiendo, se borran en orden inverso.
 import Icono from '../ui/Icono.astro';
 import { tagline } from '../../data/vitalis';
@@ -15,65 +15,63 @@ const HUELLAS = Array.from({ length: PASOS }, (_, i) => {
   const onda = Math.sin(t * Math.PI) * 5; // sube un poco hacia el centro y vuelve a bajar
   const pie = i % 2 === 0 ? -2.5 : 2.5;
   const giro = 90 - Math.cos(t * Math.PI) * 12; // mira hacia donde camina
-  return { x, y: 86 - onda + pie, giro };
+  return { x, y: 80 - onda + pie, giro };
 });
 ---
 
-<section
-  class="relative overflow-hidden px-4 pt-24 pb-40 sm:px-6 lg:pt-32 lg:pb-48"
-  aria-label="Nuestra promesa"
-  data-tagline-seccion
->
-  <!-- La máscara funde los círculos antes de los bordes de la sección: no se cortan en línea recta. -->
-  <div
-    class="pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_50%_50%_at_center,black_45%,transparent_100%)]"
-    aria-hidden="true"
-  >
-    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
-      <svg
-        viewBox="0 0 1200 1200"
-        class="size-[900px] max-w-none text-dorado-400 lg:size-[1200px]"
-        data-anillos
-      >
-        {Array.from({ length: ANILLOS }, (_, i) => (
-          <circle
-            cx="600"
-            cy="600"
-            r={150 + i * 52}
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1"
-            stroke-opacity={(0.55 - i * 0.05).toFixed(2)}
-          />
-        ))}
-      </svg>
+<!-- La sección mide dos pantallas y su contenido queda fijo durante una: mientras se baja, se encienden las
+     palabras, aparece el rastro de huellas y se abren los círculos, con tiempo para verlo. -->
+<section class="relative h-[200svh]" aria-label="Nuestra promesa" data-tagline-seccion>
+  <div class="sticky top-0 flex h-svh items-center justify-center overflow-hidden px-4 sm:px-6">
+    <!-- La máscara funde los círculos antes de los bordes de la sección: no se cortan en línea recta. -->
+    <div
+      class="pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_50%_50%_at_center,black_45%,transparent_100%)]"
+      aria-hidden="true"
+    >
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+        <svg
+          viewBox="0 0 1200 1200"
+          class="size-[900px] max-w-none text-dorado-400 lg:size-[1200px]"
+          data-anillos
+        >
+          {Array.from({ length: ANILLOS }, (_, i) => (
+            <circle
+              cx="600"
+              cy="600"
+              r={150 + i * 52}
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1"
+              stroke-opacity={(0.55 - i * 0.05).toFixed(2)}
+            />
+          ))}
+        </svg>
+      </div>
     </div>
-  </div>
 
-  <div class="pointer-events-none absolute inset-0" aria-hidden="true">
-    <!-- Marca la fila de las huellas: su paso por la pantalla decide cuántas se ven. -->
-    <span class="absolute inset-x-0 top-[86%]" data-rastro></span>
-    {HUELLAS.map(({ x, y, giro }) => (
-      <span
-        class="tagline-huella absolute text-dorado-400"
-        style={`left:${x}%;top:${y}%;--giro:${giro.toFixed(1)}deg`}
-      >
-        <Icono nombre="paw-print-fill" class="size-5 lg:size-7" />
-      </span>
-    ))}
-  </div>
+    <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+      {HUELLAS.map(({ x, y, giro }) => (
+        <span
+          class="tagline-huella absolute text-dorado-400"
+          style={`left:${x}%;top:${y}%;--giro:${giro.toFixed(1)}deg`}
+        >
+          <Icono nombre="paw-print-fill" class="size-5 lg:size-7" />
+        </span>
+      ))}
+    </div>
 
-  <p class="heading-1 relative mx-auto max-w-170 text-center text-azul-900" data-tagline>
-    {tagline.map((linea) => (
-      <span class="block text-balance">
-        {linea.split(' ').map((palabra) => (
-          <>
-            <span class="tagline-word">{palabra}</span>{' '}
-          </>
-        ))}
-      </span>
-    ))}
-  </p>
+    <p class="heading-1 relative max-w-170 text-center text-azul-900" data-tagline>
+      {tagline.map((linea) => (
+        <span class="block text-balance">
+          {linea.split(' ').map((palabra) => (
+            <>
+              <span class="tagline-word">{palabra}</span>{' '}
+            </>
+          ))}
+        </span>
+      ))}
+    </p>
+  </div>
 </section>
 
 <style>
