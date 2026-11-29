@@ -185,8 +185,8 @@ const sombra = '[text-shadow:0_1px_16px_rgb(19_18_9/0.55)]';
 </section>
 
 <style>
-  /* Cambio de texto entre paradas: el anterior se va rápido y el nuevo entra un instante después, por partes
-     (contador, etiqueta, título, párrafo, botón), cada una un poco después de la anterior. El panel también se
+  /* Cambio de texto entre paradas: el anterior se va rápido (250 ms) y el nuevo entra despacio, por partes
+     (contador, etiqueta, título, párrafo, botón): cada una tarda 1,2 s y empieza 150 ms después de la anterior. El panel también se
      funde para que la tarjeta del celular no quede vacía. --y lo fija el script según la dirección del scroll. */
   .panel-recorrido {
     opacity: 0;
@@ -194,7 +194,7 @@ const sombra = '[text-shadow:0_1px_16px_rgb(19_18_9/0.55)]';
   }
   .panel-recorrido.activo {
     opacity: 1;
-    transition-duration: 400ms;
+    transition-duration: 800ms;
   }
   .panel-recorrido > div > * {
     opacity: 0;
@@ -206,22 +206,22 @@ const sombra = '[text-shadow:0_1px_16px_rgb(19_18_9/0.55)]';
   .panel-recorrido.activo > div > * {
     opacity: 1;
     transform: none;
-    transition-duration: 700ms;
+    transition-duration: 1200ms;
   }
   .panel-recorrido.activo > div > :nth-child(1) {
-    transition-delay: 120ms;
+    transition-delay: 250ms;
   }
   .panel-recorrido.activo > div > :nth-child(2) {
-    transition-delay: 180ms;
+    transition-delay: 400ms;
   }
   .panel-recorrido.activo > div > :nth-child(3) {
-    transition-delay: 240ms;
+    transition-delay: 550ms;
   }
   .panel-recorrido.activo > div > :nth-child(4) {
-    transition-delay: 300ms;
+    transition-delay: 700ms;
   }
   .panel-recorrido.activo > div > :nth-child(n + 5) {
-    transition-delay: 360ms;
+    transition-delay: 850ms;
   }
   /* Para colocar el panel que va a entrar en su punto de partida sin que se vea moverse. */
   .panel-recorrido.sin-transicion,
