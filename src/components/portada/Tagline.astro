@@ -1,14 +1,15 @@
 ---
 // Promesa de Vitalis. Detrás, dos detalles cálidos y propios de la marca (decorativos):
 // - Círculos concéntricos en dorado que recuerdan el círculo del logo; se abren suavemente con el scroll.
-// - Un rastro de huellas que cruza la pantalla y aparece huella a huella mientras se hace scroll, como si la
-//   mascota caminara ("cada paso de tu mascota importa"). Subiendo, se borran en orden inverso.
+// - Un rastro de huellas que cruza la pantalla, una huella por palabra: cada palabra que se enciende trae su
+//   huella, como si la mascota caminara ("cada paso de tu mascota importa"). Subiendo, se borran al revés.
 import Icono from '../ui/Icono.astro';
 import { tagline } from '../../data/vitalis';
 
 const ANILLOS = 9;
 // Huellas de izquierda a derecha, alternando pie izquierdo y derecho, con una curva suave.
-const PASOS = 13;
+// Una huella por palabra: avanzan juntas (cada palabra que se enciende trae su huella).
+const PASOS = tagline.join(' ').split(' ').length;
 const HUELLAS = Array.from({ length: PASOS }, (_, i) => {
   const t = i / (PASOS - 1);
   const x = 4 + t * 92;

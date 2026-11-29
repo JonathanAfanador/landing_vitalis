@@ -32,9 +32,9 @@ function initReveals() {
   document.querySelectorAll('[data-reveal]').forEach((el) => observer.observe(el));
 }
 
-// La frase queda fija mientras se recorre su sección. En la primera mitad de ese tramo se encienden las palabras,
-// una a una y en orden de lectura; desde poco antes de terminar, aparecen las huellas del rastro una a una. Los
-// círculos dorados de fondo se abren suavemente durante todo el paso de la sección.
+// La frase queda fija mientras se recorre su sección. Desde que se fija, las palabras se encienden una a una en
+// orden de lectura y cada una trae su huella del rastro (hay una huella por palabra); al final queda un momento
+// quieta antes de seguir. Los círculos dorados de fondo se abren suavemente durante todo el paso de la sección.
 function initTagline() {
   const tagline = document.querySelector<HTMLElement>('[data-tagline]');
   const seccion = document.querySelector<HTMLElement>('[data-tagline-seccion]');
@@ -45,12 +45,11 @@ function initTagline() {
     Math.min(1, Math.max(0, (progreso - desde) / (hasta - desde)));
   ScrollTrigger.create({
     trigger: seccion ?? tagline,
-    start: 'top 40%',
+    start: 'top 5%',
     end: 'bottom bottom',
     onUpdate: ({ progress }) => {
-      const on = Math.round(tramo(progress, 0, 0.55) * words.length);
-      words.forEach((word, i) => word.classList.toggle('is-on', i < on));
-      const pasos = Math.round(tramo(progress, 0.35, 0.95) * huellas.length);
+      const pasos = Math.round(tramo(progress, 0, 0.85) * words.length);
+      words.forEach((word, i) => word.classList.toggle('is-on', i < pasos));
       huellas.forEach((huella, i) => huella.classList.toggle('is-on', i < pasos));
     },
   });
