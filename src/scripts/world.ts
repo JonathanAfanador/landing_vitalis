@@ -24,10 +24,16 @@ export function initWorld(world: HTMLElement, reduceMotion: boolean) {
   const clips = [...world.querySelectorAll<HTMLVideoElement>('[data-clip]')];
   if (!stops.length) return;
 
-  const tramos = stops.map((stop) =>
-    ScrollTrigger.create({ trigger: stop, start: 'top top', end: 'bottom bottom' }),
-  );
+  // Una parada empieza cuando su tramo llega al centro de la pantalla (ahí cambian texto y clip) y termina cuando
+  // empieza la siguiente; la última, cuando el recorrido empieza a salir. Su clip avanza durante TODO ese rango:
+  // no hay zonas en que se baje sin que el vídeo se mueva.
   const cortes = stops.map((stop) => ScrollTrigger.create({ trigger: stop, start: 'top center' }));
+  const mundo = ScrollTrigger.create({ trigger: world, start: 'top top', end: 'bottom bottom' });
+  const rango = (i: number) => {
+    const inicio = Math.max(cortes[i]?.start ?? 0, mundo.start);
+    const fin = cortes[i + 1]?.start ?? mundo.end;
+    return { inicio, fin };
+  };
   const ready = clips.map(() => false);
   let active = 0;
   let marcada = -1;
@@ -123,9 +129,8 @@ export function initWorld(world: HTMLElement, reduceMotion: boolean) {
       cortes.findLastIndex((corte) => y >= corte.start),
     );
     marcar(active);
-    const tramo = tramos[active];
-    if (!tramo) return;
-    const progress = clamp01((y - tramo.start) / (tramo.end - tramo.start || 1));
+    const { inicio, fin } = rango(active);
+    const progress = clamp01((y - inicio) / (fin - inicio || 1));
     const clip = clips[active];
     // Ni el primer instante exacto (pedir el segundo 0 deja a algunos navegadores buscando para siempre) ni el
     // último (puede no tener fotograma).

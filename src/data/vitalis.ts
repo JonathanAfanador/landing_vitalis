@@ -46,7 +46,7 @@ export const navegacion = [
 export type Parada = {
   id: string;
   clip: number;
-  // Alto de la parada en svh: marca cuánto scroll dura su clip.
+  // Alto de la parada en svh: marca cuánto scroll dura su clip (el clip avanza durante todo ese tramo).
   alto: number;
   // Nombre corto del lugar: contador ("01 / 03 · Bienvenida") y puntos de navegación del recorrido.
   lugar: string;
@@ -60,7 +60,7 @@ export const recorrido: Parada[] = [
   {
     id: 'bienvenida',
     clip: 1,
-    alto: 260,
+    alto: 210,
     lugar: 'Bienvenida',
     etiqueta: 'Centro veterinario en Girardot',
     titulo: 'Cuidamos cómo se mueve tu mascota',
@@ -71,7 +71,7 @@ export const recorrido: Parada[] = [
   {
     id: 'cuidado',
     clip: 2,
-    alto: 170,
+    alto: 130,
     lugar: 'Detalles',
     etiqueta: 'Medicamentos veterinarios',
     titulo: 'Cuidado en cada detalle',
@@ -82,7 +82,7 @@ export const recorrido: Parada[] = [
   {
     id: 'ortopedia',
     clip: 3,
-    alto: 230,
+    alto: 180,
     lugar: 'Ortopedia',
     etiqueta: 'Ortopedia, neurocirugía y rehabilitación',
     titulo: 'Volver a caminar, a correr, a jugar',
