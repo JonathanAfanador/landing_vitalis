@@ -1,0 +1,102 @@
+---
+// Promesa de Vitalis. Detrás, dos detalles cálidos y propios de la marca (decorativos):
+// - Círculos concéntricos en dorado que recuerdan el círculo del logo; se abren suavemente con el scroll.
+// - Un rastro de huellas que cruza la pantalla, una huella por palabra: cada palabra que se enciende trae su
+//   huella, como si la mascota caminara ("cada paso de tu mascota importa"). Subiendo, se borran al revés.
+import Icono from '../ui/Icono.astro';
+import { tagline } from '../../data/vitalis';
+
+const ANILLOS = 9;
+// Huellas de izquierda a derecha, alternando pie izquierdo y derecho, con una curva suave.
+// Una huella por palabra: avanzan juntas (cada palabra que se enciende trae su huella).
+const PASOS = tagline.join(' ').split(' ').length;
+const HUELLAS = Array.from({ length: PASOS }, (_, i) => {
+  const t = i / (PASOS - 1);
+  const x = 4 + t * 92;
+  const onda = Math.sin(t * Math.PI) * 5; // sube un poco hacia el centro y vuelve a bajar
+  const pie = i % 2 === 0 ? -2.5 : 2.5;
+  const giro = 90 - Math.cos(t * Math.PI) * 12; // mira hacia donde camina
+  return { x, y: 80 - onda + pie, giro };
+});
+---
+
+<!-- La sección mide dos pantallas y su contenido queda fijo durante una: mientras se baja, se encienden las
+     palabras, aparece el rastro de huellas y se abren los círculos, con tiempo para verlo. -->
+<section class="relative h-[200svh]" aria-label="Nuestra promesa" data-tagline-seccion>
+  <div class="sticky top-0 flex h-svh items-center justify-center overflow-hidden px-4 sm:px-6">
+    <!-- La máscara funde los círculos antes de los bordes de la sección: no se cortan en línea recta. -->
+    <div
+      class="pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_50%_50%_at_center,black_45%,transparent_100%)]"
+      aria-hidden="true"
+    >
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+        <svg
+          viewBox="0 0 1200 1200"
+          class="size-[900px] max-w-none text-dorado-400 lg:size-[1200px]"
+          data-anillos
+        >
+          {Array.from({ length: ANILLOS }, (_, i) => (
+            <circle
+              cx="600"
+              cy="600"
+              r={150 + i * 52}
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1"
+              stroke-opacity={(0.55 - i * 0.05).toFixed(2)}
+            />
+          ))}
+        </svg>
+      </div>
+    </div>
+
+    <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+      {HUELLAS.map(({ x, y, giro }) => (
+        <span
+          class="tagline-huella absolute text-dorado-400"
+          style={`left:${x}%;top:${y}%;--giro:${giro.toFixed(1)}deg`}
+        >
+          <Icono nombre="paw-print-fill" class="size-5 lg:size-7" />
+        </span>
+      ))}
+    </div>
+
+    <p class="heading-1 relative max-w-170 text-center text-azul-900" data-tagline>
+      {tagline.map((linea) => (
+        <span class="block text-balance">
+          {linea.split(' ').map((palabra) => (
+            <>
+              <span class="tagline-word">{palabra}</span>{' '}
+            </>
+          ))}
+        </span>
+      ))}
+    </p>
+  </div>
+</section>
+
+<style>
+  /* Cada huella aparece y se asienta en su sitio, con el mismo ritmo que las palabras. */
+  .tagline-huella {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(var(--giro)) scale(0.6);
+    transition:
+      opacity 700ms var(--ease-base),
+      transform 700ms var(--ease-base);
+  }
+  .tagline-huella.is-on {
+    opacity: 0.55;
+    transform: translate(-50%, -50%) rotate(var(--giro)) scale(1);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tagline-huella {
+      opacity: 0.55;
+      transform: translate(-50%, -50%) rotate(var(--giro));
+      transition: none;
+    }
+  }
+  :global(.no-js) .tagline-huella {
+    opacity: 0.55;
+    transform: translate(-50%, -50%) rotate(var(--giro));
+  }
+</style>

@@ -1,0 +1,25 @@
+# Dependencias y builds
+node_modules/
+dist/
+.astro/
+.vercel/
+
+# Entorno
+.env
+.env.*
+!.env.example
+
+# Material de trabajo pesado (no se publica)
+media/
+
+# Tests
+test-results/
+playwright-report/
+
+# Sistema
+.DS_Store
+Thumbs.db
+*.log
+
+# Videos de referencia de diseño: se miran en local, no se publican ni se suben al repo.
+public/video/ejemplo*

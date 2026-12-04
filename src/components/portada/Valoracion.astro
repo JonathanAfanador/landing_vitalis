@@ -1,0 +1,23 @@
+---
+import Icono from '../ui/Icono.astro';
+---
+
+<section id="valoracion" class="px-4 py-16 sm:px-6 lg:py-24">
+  <div
+    class="group mx-auto max-w-3xl rounded-3xl border border-azul-900/10 p-6 text-center sm:p-12"
+    data-reveal
+  >
+    <span class="mx-auto grid size-12 place-items-center rounded-full bg-dorado-400/25 text-dorado-700">
+      <Icono nombre="calendar-check" animado />
+    </span>
+    <h2 class="heading-2 mt-6">Agenda una valoración ortopédica</h2>
+    <p class="body-3 mx-auto mt-4 max-w-xl text-tinta-600">
+      Si tu mascota cojea, le duele al moverse o se está recuperando de una lesión, el doctor la revisa y te
+      explica las opciones. Déjanos sus datos y te confirmamos el horario por WhatsApp.
+    </p>
+    <a href="/cita" class="btn-principal mt-8">
+      Solicitar cita
+      <Icono nombre="arrow-right" class="size-5" />
+    </a>
+  </div>
+</section>

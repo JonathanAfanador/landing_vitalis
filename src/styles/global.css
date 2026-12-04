@@ -1,0 +1,384 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-azul-900: #071834;
+  --color-azul-700: #1b3360;
+  --color-dorado-400: #cca76c;
+  --color-dorado-700: #7a5c24;
+  --color-crema-50: #fbf7f0;
+  --color-arena-100: #f3eadb;
+  --color-tinta-600: #4b5567;
+  --color-azul-led: #2b4fc7;
+  --color-error-700: #b42318;
+
+  --font-serif: var(--font-cormorant);
+  --font-sans: var(--font-manrope);
+
+  --ease-base: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-crema-50 font-sans text-azul-900 antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    @apply rounded-sm outline-2 outline-offset-2 outline-azul-led;
+  }
+
+  ::selection {
+    @apply bg-dorado-400 text-azul-900;
+  }
+}
+
+/* Estilos de texto con nombre (landing-page-design B1). Dos letras en todo el sitio (decisión del usuario):
+   Cormorant Garamond para todos los títulos (heading-* y title-1) y Manrope para el texto, botones y etiquetas. */
+@utility heading-1 {
+  @apply font-serif text-4xl font-semibold md:text-5xl lg:text-6xl;
+}
+@utility heading-2 {
+  @apply font-serif text-4xl font-semibold lg:text-5xl;
+}
+@utility heading-3 {
+  @apply font-serif text-3xl font-semibold lg:text-4xl;
+}
+@utility heading-4 {
+  @apply font-serif text-3xl font-semibold;
+}
+@utility heading-5 {
+  @apply font-serif text-2xl font-semibold;
+}
+@utility heading-6 {
+  @apply font-serif text-xl font-semibold;
+}
+@utility title-1 {
+  @apply font-serif text-xl font-semibold;
+}
+@utility title-2 {
+  @apply text-lg font-medium;
+}
+@utility title-3 {
+  @apply text-base font-medium;
+}
+@utility body-1 {
+  @apply text-base font-semibold;
+}
+@utility body-3 {
+  @apply text-base font-normal;
+}
+@utility body-6 {
+  @apply text-sm font-normal;
+}
+@utility button-md {
+  @apply text-base font-semibold;
+}
+@utility button-sm {
+  @apply text-sm font-semibold;
+}
+@utility caption-3 {
+  @apply text-xs font-semibold tracking-widest uppercase;
+}
+@utility caption-5 {
+  @apply text-xs font-normal;
+}
+
+/* Botones: 8 px vertical y 12 px horizontal como base, más aire en los grandes. */
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-2 transition duration-300 ease-base active:scale-98;
+}
+@utility btn-principal {
+  @apply btn bg-azul-900 button-md text-crema-50 hover:bg-azul-700;
+}
+@utility btn-dorado {
+  @apply btn bg-dorado-400 button-md text-azul-900 hover:bg-arena-100;
+}
+@utility btn-borde {
+  @apply btn border border-azul-900/20 button-md text-azul-900 hover:bg-arena-100;
+}
+
+/* Apariciones al hacer scroll (B7): suben 32 px y aparecen una sola vez. */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 700ms var(--ease-base),
+    transform 700ms var(--ease-base);
+}
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Tagline: cada palabra pasa del tono apagado al color completo (B11). */
+.tagline-word {
+  color: color-mix(in srgb, currentColor 30%, transparent);
+  transition: color 500ms var(--ease-base);
+}
+.tagline-word.is-on {
+  color: inherit;
+}
+
+/* Íconos animados (<Icono animado />). Cada uno tiene un movimiento relacionado con lo que representa; corre
+   una vez al aparecer en pantalla (motion.ts añade .anima) y en bucle mientras el puntero está sobre su tarjeta
+   (.group). Todos empiezan y terminan en reposo. Solo transform. */
+.icono-animado {
+  transform-box: fill-box;
+  transform-origin: var(--icono-origen, center);
+}
+.icono-animado.anima {
+  animation: var(--icono-animacion) 1400ms var(--ease-base) var(--icono-retraso, 0ms) 1 both;
+}
+.group:hover .icono-animado.anima,
+.group:focus-visible .icono-animado.anima {
+  animation-delay: 0ms;
+  animation-iteration-count: infinite;
+}
+@keyframes icono-menear {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  20% {
+    transform: rotate(-16deg);
+  }
+  45% {
+    transform: rotate(12deg);
+  }
+  70% {
+    transform: rotate(-6deg);
+  }
+}
+@keyframes icono-latir {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  18% {
+    transform: scale(1.18);
+  }
+  32% {
+    transform: scale(0.96);
+  }
+  48% {
+    transform: scale(1.12);
+  }
+  70% {
+    transform: scale(1);
+  }
+}
+@keyframes icono-caminar {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0);
+  }
+  25% {
+    transform: translate(2px, -3px) rotate(4deg);
+  }
+  50% {
+    transform: translate(4px, 0) rotate(0);
+  }
+  75% {
+    transform: translate(2px, -3px) rotate(-4deg);
+  }
+}
+@keyframes icono-reptar {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0);
+  }
+  25% {
+    transform: translateX(-3px) rotate(-8deg);
+  }
+  50% {
+    transform: translateX(3px) rotate(8deg);
+  }
+  75% {
+    transform: translateX(-2px) rotate(-4deg);
+  }
+}
+@keyframes icono-girar {
+  0% {
+    transform: rotate(0);
+  }
+  70%,
+  100% {
+    transform: rotate(360deg);
+  }
+}
+@keyframes icono-subir {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  30% {
+    transform: scaleY(0.82);
+  }
+  60% {
+    transform: scaleY(1.1);
+  }
+  80% {
+    transform: scaleY(0.97);
+  }
+}
+@keyframes icono-gotear {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  30% {
+    transform: translateY(-5px) scale(1);
+  }
+  55% {
+    transform: translateY(2px) scale(1.1, 0.88);
+  }
+  75% {
+    transform: translateY(0) scale(0.96, 1.04);
+  }
+}
+@keyframes icono-ladear {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  30% {
+    transform: rotate(-12deg);
+  }
+  65% {
+    transform: rotate(9deg);
+  }
+}
+@keyframes icono-balancear {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  25% {
+    transform: rotate(14deg);
+  }
+  55% {
+    transform: rotate(-10deg);
+  }
+  80% {
+    transform: rotate(4deg);
+  }
+}
+@keyframes icono-recorrer {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  35% {
+    transform: translateX(4px);
+  }
+  70% {
+    transform: translateX(-3px);
+  }
+}
+@keyframes icono-hablar {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0) scale(1);
+  }
+  25% {
+    transform: translateY(-4px) rotate(-8deg) scale(1.06);
+  }
+  50% {
+    transform: translateY(0) rotate(4deg) scale(1);
+  }
+  70% {
+    transform: translateY(-2px) rotate(-3deg) scale(1.03);
+  }
+}
+@keyframes icono-marcar {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  20% {
+    transform: translateY(-8px) scale(1);
+  }
+  45% {
+    transform: translateY(0) scale(1.12, 0.86);
+  }
+  65% {
+    transform: translateY(-2px) scale(0.96, 1.04);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes icono-tictac {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  15% {
+    transform: rotate(10deg);
+  }
+  30% {
+    transform: rotate(-10deg);
+  }
+  45% {
+    transform: rotate(6deg);
+  }
+  60% {
+    transform: rotate(-4deg);
+  }
+}
+@keyframes icono-saltar {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  25% {
+    transform: translateY(-6px) scale(1.08) rotate(-6deg);
+  }
+  50% {
+    transform: translateY(0) scale(0.95, 1.04);
+  }
+  70% {
+    transform: translateY(-2px) scale(1.02) rotate(3deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  [data-reveal] {
+    transform: none;
+    transition: opacity 400ms var(--ease-base);
+  }
+  .tagline-word {
+    color: inherit;
+    transition: none;
+  }
+  .icono-animado.anima {
+    animation: none;
+  }
+}
+
+/* Sin JavaScript todo se ve. */
+.no-js [data-reveal] {
+  opacity: 1;
+  transform: none;
+}
+.no-js .tagline-word {
+  color: inherit;
+}
