@@ -23,6 +23,9 @@ const total = String(recorrido.length).padStart(2, '0');
 const numero = (i: number) => String(i + 1).padStart(2, '0');
 // Sombra suave para leer texto claro sobre el vídeo sin oscurecer la imagen.
 const sombra = '[text-shadow:0_1px_16px_rgb(19_18_9/0.55)]';
+// En el celular el texto ya va sobre la caja: basta una sombra fina. La de 16 px, sumada línea a línea,
+// oscurecía toda la caja. En el computador no hay caja y vuelve la sombra amplia.
+const sombraCaja = '[text-shadow:0_1px_4px_rgb(19_18_9/0.55)] lg:[text-shadow:0_1px_16px_rgb(19_18_9/0.55)]';
 ---
 
 <section id="inicio" class="relative grid bg-[#131209]" aria-label="Recorrido por la clínica" data-world>
@@ -91,6 +94,13 @@ const sombra = '[text-shadow:0_1px_16px_rgb(19_18_9/0.55)]';
 
     <!-- Texto de la parada actual. Todas están aquí, una encima de otra; solo se ve la actual. -->
     <div class="absolute inset-0 z-10 opacity-[calc(1-var(--salida))]">
+      <!-- Celular: en vez de una caja, el fondo se desenfoca y oscurece en una franja de todo el ancho que sube
+           desde abajo y se desvanece hacia arriba. Sin bordes ni esquinas, el texto se lee sin que se note un
+           recuadro. En el computador el texto va a un lado del vídeo y no la necesita. -->
+      <div
+        class="pointer-events-none absolute inset-x-0 bottom-0 h-[78%] bg-linear-to-t from-[#131209]/70 via-[#131209]/35 to-transparent backdrop-blur-md mask-t-from-55% lg:hidden"
+        aria-hidden="true"
+      ></div>
       {recorrido.map((parada, i) => (
         <div
           class:list={[
@@ -100,12 +110,7 @@ const sombra = '[text-shadow:0_1px_16px_rgb(19_18_9/0.55)]';
           inert={i !== 0}
           data-panel
         >
-          <div
-            class:list={[
-              'pointer-events-auto max-w-xl rounded-3xl bg-[#131209]/30 p-6 ring-1 ring-crema-50/15 backdrop-blur-xl backdrop-saturate-150 ring-inset lg:max-w-170 lg:rounded-none lg:bg-transparent lg:p-0 lg:ring-0 lg:backdrop-blur-none lg:backdrop-saturate-100',
-              sombra,
-            ]}
-          >
+          <div class:list={['pointer-events-auto max-w-xl px-2 lg:max-w-170 lg:px-0', sombraCaja]}>
             <p class="caption-3 flex items-center gap-2 text-crema-50/80">
               <span class="tabular-nums">
                 {numero(i)} / {total}

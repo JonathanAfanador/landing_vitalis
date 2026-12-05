@@ -166,6 +166,35 @@ export function initWorld(world: HTMLElement, reduceMotion: boolean) {
 
   // De uno en uno: primero el clip de la parada actual y después el más cercano.
   const pending = clips.map((_, i) => i);
+  // Clips que cargaron pero no se pudieron reproducir (iPhone en modo de bajo consumo bloquea el autoplay).
+  const bloqueados = new Set<number>();
+
+  // iOS no pinta los fotogramas buscados hasta que el vídeo se ha reproducido una vez, y Safari en iPhone
+  // respeta tanto preload="none" (lo trae el HTML para no gastar datos antes de tiempo) que no carga ningún
+  // fotograma hasta reproducir. Por eso cada clip se carga y se reproduce silenciado un instante: play() solo
+  // se cumple cuando ya hay datos. Si se rechaza (iPhone en modo de bajo consumo bloquea el autoplay), el
+  // clip queda bloqueado y siguen los pósters hasta que la persona toque la página.
+  const activar = async (i: number) => {
+    const clip = clips[i];
+    if (!clip) return;
+    const reproducido = await clip.play().then(
+      () => true,
+      () => false,
+    );
+    clip.pause();
+    if (!reproducido) {
+      bloqueados.add(i);
+      return;
+    }
+    bloqueados.delete(i);
+    ready[i] = true;
+    render();
+  };
+
+  // Un toque cuenta como gesto del usuario y permite reproducir los clips bloqueados.
+  const desbloquear = () => bloqueados.forEach((i) => void activar(i));
+  window.addEventListener('touchend', desbloquear, { passive: true });
+  window.addEventListener('click', desbloquear);
 
   const loadNext = async () => {
     pending.sort((a, b) => Math.abs(a - active) - Math.abs(b - active));
@@ -175,26 +204,20 @@ export function initWorld(world: HTMLElement, reduceMotion: boolean) {
     const src = clip.dataset.src ?? '';
 
     // Entero como blob para que el scrub no dependa de la red.
+    let url = src;
     try {
       const res = await fetch(src);
       if (!res.ok) throw new Error(res.statusText);
-      clip.src = URL.createObjectURL(await res.blob());
+      url = URL.createObjectURL(await res.blob());
     } catch {
-      clip.src = src;
+      // Si falla, se carga directo de la red.
     }
 
-    const loaded = await new Promise<boolean>((resolve) => {
-      clip.addEventListener('loadeddata', () => resolve(true), { once: true });
-      clip.addEventListener('error', () => resolve(false), { once: true });
-    });
-
-    if (loaded) {
-      // iOS no pinta los fotogramas buscados hasta que el vídeo se ha reproducido una vez.
-      await clip.play().catch(() => {});
-      clip.pause();
-      ready[i] = true;
-      render();
-    }
+    clip.muted = true;
+    clip.preload = 'auto';
+    clip.src = url;
+    clip.load();
+    await activar(i);
     loadNext();
   };
 
