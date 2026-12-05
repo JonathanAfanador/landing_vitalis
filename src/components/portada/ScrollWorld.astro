@@ -94,6 +94,13 @@ const sombraCaja = '[text-shadow:0_1px_4px_rgb(19_18_9/0.55)] lg:[text-shadow:0_
 
     <!-- Texto de la parada actual. Todas están aquí, una encima de otra; solo se ve la actual. -->
     <div class="absolute inset-0 z-10 opacity-[calc(1-var(--salida))]">
+      <!-- Celular: en vez de una caja, el fondo se desenfoca y oscurece en una franja de todo el ancho que sube
+           desde abajo y se desvanece hacia arriba. Sin bordes ni esquinas, el texto se lee sin que se note un
+           recuadro. En el computador el texto va a un lado del vídeo y no la necesita. -->
+      <div
+        class="pointer-events-none absolute inset-x-0 bottom-0 h-[78%] bg-linear-to-t from-[#131209]/70 via-[#131209]/35 to-transparent backdrop-blur-md mask-t-from-55% lg:hidden"
+        aria-hidden="true"
+      ></div>
       {recorrido.map((parada, i) => (
         <div
           class:list={[
@@ -103,12 +110,7 @@ const sombraCaja = '[text-shadow:0_1px_4px_rgb(19_18_9/0.55)] lg:[text-shadow:0_
           inert={i !== 0}
           data-panel
         >
-          <div
-            class:list={[
-              'pointer-events-auto max-w-xl rounded-3xl bg-crema-50/10 p-6 ring-1 ring-crema-50/25 backdrop-blur-lg backdrop-brightness-92 backdrop-saturate-130 ring-inset lg:max-w-170 lg:rounded-none lg:bg-transparent lg:p-0 lg:ring-0 lg:backdrop-blur-none lg:backdrop-brightness-100 lg:backdrop-saturate-100',
-              sombraCaja,
-            ]}
-          >
+          <div class:list={['pointer-events-auto max-w-xl px-2 lg:max-w-170 lg:px-0', sombraCaja]}>
             <p class="caption-3 flex items-center gap-2 text-crema-50/80">
               <span class="tabular-nums">
                 {numero(i)} / {total}
